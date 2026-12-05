@@ -310,8 +310,18 @@ function bind(p){const $=s=>document.querySelector(s);
 window.addEventListener('hashchange',render);render();
 // ---- app instalável (PWA) ----
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
-let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;document.getElementById('install-wrap').hidden=false;});
-document.getElementById('install-app').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;document.getElementById('install-wrap').hidden=true;};
+let installEvt=null;const iw=document.getElementById('install-wrap');iw.hidden=matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
+document.getElementById('install-app').onclick=async()=>{
+  if(!location.protocol.startsWith('http')){alert('Para instalar, abra pelo link:
+https://judithotavia-ux.github.io/entregaam-demo/
+
+(O arquivo aberto do computador não pode ser instalado.)');return;}
+  if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null;return;}
+  const ios=/iphone|ipad/i.test(navigator.userAgent),android=/android/i.test(navigator.userAgent);
+  alert(ios?'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".':android?'No Android: toque no menu ⋮ do Chrome e depois em "Instalar app" ou "Adicionar à tela inicial".':'No computador (Edge ou Chrome): clique no menu ⋯ (três pontinhos, canto de cima à direita) → "Aplicativos" (ou "Transmitir, salvar e compartilhar") → "Instalar EntregaAM".
+
+Ou procure o ícone de instalar no fim da barra de endereço.');};
 window.addEventListener('appinstalled',()=>toast('EntregaAM instalado! Procure o ícone no seu computador ou celular.'));
 </script>
 </body>
