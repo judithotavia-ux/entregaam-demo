@@ -178,7 +178,7 @@ const MAPS=[];
 function drawMap(id,stops,plan){const el=document.getElementById(id);if(!el)return;
   if(!window.L){el.outerHTML='<p>O mapa precisa de internet para carregar o fundo. As paradas estão listadas acima.</p>';return;}
   const map=L.map(el,{scrollWheelZoom:false,zoomControl:false});MAPS.push(map);L.control.zoom({zoomInTitle:'Ampliar mapa',zoomOutTitle:'Reduzir mapa'}).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Mapa &copy; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(map);
   const pts=[];const lastV=stops.map(s=>s.visited).lastIndexOf(true);
   stops.forEach((s,i)=>{if(s.latitude==null)return;const p=[s.latitude,s.longitude];pts.push(p);const cur=i===lastV;
     L.circleMarker(p,{radius:cur?12:7,weight:cur?4:2,color:cur?'#10294e':'#245be3',fillColor:s.visited?'#245be3':'#fff',fillOpacity:1}).bindTooltip(plan?`${i+1}. ${s.name}`:`${s.name}${cur?' · Última parada registrada':s.visited?' · Passagem registrada':' · Parada prevista'}`,{permanent:plan||cur,direction:'auto'}).addTo(map);
@@ -313,15 +313,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 let installEvt=null;const iw=document.getElementById('install-wrap');iw.hidden=matchMedia('(display-mode: standalone)').matches;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
 document.getElementById('install-app').onclick=async()=>{
-  if(!location.protocol.startsWith('http')){alert('Para instalar, abra pelo link:
-https://judithotavia-ux.github.io/entregaam-demo/
-
-(O arquivo aberto do computador não pode ser instalado.)');return;}
+  if(!location.protocol.startsWith('http')){alert('Para instalar, abra pelo link:\nhttps://judithotavia-ux.github.io/entregaam-demo/\n\n(O arquivo aberto do computador não pode ser instalado.)');return;}
   if(installEvt){installEvt.prompt();await installEvt.userChoice;installEvt=null;return;}
   const ios=/iphone|ipad/i.test(navigator.userAgent),android=/android/i.test(navigator.userAgent);
-  alert(ios?'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".':android?'No Android: toque no menu ⋮ do Chrome e depois em "Instalar app" ou "Adicionar à tela inicial".':'No computador (Edge ou Chrome): clique no menu ⋯ (três pontinhos, canto de cima à direita) → "Aplicativos" (ou "Transmitir, salvar e compartilhar") → "Instalar EntregaAM".
-
-Ou procure o ícone de instalar no fim da barra de endereço.');};
+  alert(ios?'No iPhone: toque em Compartilhar (quadrado com seta) e depois em "Adicionar à Tela de Início".':android?'No Android: toque no menu ⋮ do Chrome e depois em "Instalar app" ou "Adicionar à tela inicial".':'No computador (Edge ou Chrome): clique no menu ⋯ (três pontinhos, canto de cima à direita) → "Aplicativos" (ou "Transmitir, salvar e compartilhar") → "Instalar EntregaAM".\n\nOu procure o ícone de instalar no fim da barra de endereço.');};
 window.addEventListener('appinstalled',()=>toast('EntregaAM instalado! Procure o ícone no seu computador ou celular.'));
 </script>
 </body>
