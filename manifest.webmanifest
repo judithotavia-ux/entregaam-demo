@@ -1,0 +1,15 @@
+{
+  "name": "EntregaAM · Demonstração",
+  "short_name": "EntregaAM",
+  "description": "Demonstração do EntregaAM: logística fluvial no Amazonas (dados fictícios).",
+  "lang": "pt-BR",
+  "start_url": "./index.html#/admin/login",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#10294e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
